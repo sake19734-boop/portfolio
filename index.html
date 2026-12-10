@@ -1,534 +1,282 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Сайты для бизнеса</title>
-<meta name="description" content="Делаю понятные сайты для клиник, мастеров и компаний: с каталогом, калькулятором и связью через WhatsApp.">
-<meta name="theme-color" content="#f7f1e8">
-
-<meta property="og:type" content="website">
-<meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Сайты для бизнеса">
-<meta property="og:description" content="Делаю понятные сайты для клиник, мастеров и компаний: с каталогом, калькулятором и связью через WhatsApp.">
-<meta property="og:site_name" content="Сайты для бизнеса">
-
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c06a4a'/%3E%3Cpath d='M27 16h10v11h11v10H37v11H27V37H16V27h11z' fill='%23fdf8f2'/%3E%3C/svg%3E">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-
+<title>Пирниязова Бибигул Насурлаевна — акушер-гинеколог, Шымкент</title>
+<meta name="description" content="Врач акушер-гинеколог высшей категории, стаж 30 лет. Приём в медицинском центре «Атамекен», Шымкент. Запись в WhatsApp.">
 <style>
-  :root {
-    --bg: #f7f1e8;
-    --surface: #fffaf3;
-    --text: #3a2f28;
-    --muted: #6e6056;
-    --accent: #c06a4a;
-    --accent-dark: #a0543a;
-    --line: #e8dccb;
-    --mint: #cfe9df;
-    --warm: #f3d9c4;
-    --wa: #2f8f5b;
-    --wa-dark: #26774b;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    font-size: 19px;
-    line-height: 1.65;
-  }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3 { font-family: "Lora", Georgia, serif; font-weight: 600; line-height: 1.25; margin: 0; }
-  section { padding: 56px 0; }
-  section + section { border-top: 1px solid var(--line); }
-
-  /* Hero */
-  .hero { padding: 72px 0 64px; }
-  .mark {
-    width: 52px; height: 52px; border-radius: 14px; background: var(--accent);
-    display: grid; place-items: center; margin-bottom: 28px;
-  }
-  .hero h1 { font-size: clamp(2rem, 6vw, 3.1rem); max-width: 18ch; }
-  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 40ch; margin: 22px 0 0; }
-
-  h2 { font-size: clamp(1.6rem, 4.5vw, 2.1rem); margin-bottom: 28px; }
-
-  /* Cards */
-  .cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
-  .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-    overflow: hidden; display: flex; flex-direction: column;
-  }
-  .preview { height: 150px; display: flex; align-items: flex-end; padding: 18px; }
-  .preview.mint { background: linear-gradient(135deg, #e3f3ec, var(--mint)); }
-  .preview.warm { background: linear-gradient(135deg, #fbeadb, var(--warm)); }
-  .preview.stone { background: linear-gradient(135deg, #efe9e1, #d9d0c4); }
-  .preview.neuro { background: linear-gradient(135deg, #e4f1ee, #bfdcd6); }
-  .preview.cosm { background: linear-gradient(135deg, #fbe9ea, #f0c6cd); }
-  .preview.massage { background: linear-gradient(135deg, #f1ecdd, #d6dcc6); }
-  .preview.barber { background: linear-gradient(135deg, #2b2f36, #14161a); }
-  .preview.barber .bar { background: rgba(224,164,58,.85); }
-  .preview.nails { background: linear-gradient(135deg, #efe7fb, #d8c8f3); }
-  .preview.psy { background: linear-gradient(135deg, #e5eef6, #c3d6e6); }
-  .preview.tutor { background: linear-gradient(135deg, #fdf0d8, #f4d9a6); }
-  .preview.school { background: linear-gradient(135deg, #e4ecfb, #c3d3f4); }
-  .preview.law { background: linear-gradient(135deg, #ece8dc, #cfc8b3); }
-  .preview.repair { background: linear-gradient(135deg, #f1e4da, #e3bfa7); }
-  .preview.furn { background: linear-gradient(135deg, #efe2cf, #d6b78f); }
-  .preview.auto { background: linear-gradient(135deg, #e7eaf0, #f0c6c6); }
-  .preview.door { background: linear-gradient(135deg, #e9eef0, #b9c7cf); }
-  .preview.wed { background: linear-gradient(135deg, #f7efe0, #e8d3ac); }
-  .lead2 { color: var(--muted); font-size: 1rem; max-width: 60ch; margin: -14px 0 28px; }
-  /* FAQ */
-  .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 0 22px; margin-bottom: 12px; }
-  .faq summary { cursor: pointer; font-weight: 700; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; gap: 14px; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--accent); }
-  .faq details[open] summary::after { content: "\2212"; }
-  .faq summary:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-  .faq details p { margin: 0 0 18px; color: var(--muted); }
-  h3.group { font-family: "Lora", Georgia, serif; font-size: 1.25rem; margin: 36px 0 16px; color: var(--muted); font-weight: 600; }
-  h3.group:first-of-type { margin-top: 0; }
-  .preview .bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.75); }
-  .preview .lines { width: 100%; display: grid; gap: 8px; }
-  .preview .lines .bar:nth-child(1) { width: 60%; height: 14px; }
-  .preview .lines .bar:nth-child(2) { width: 85%; }
-  .preview .lines .bar:nth-child(3) { width: 40%; }
-  .card-body { padding: 22px 22px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .badge {
-    align-self: flex-start; font-size: .8rem; font-weight: 700; letter-spacing: .02em;
-    color: var(--muted); background: var(--bg); border: 1px solid var(--line);
-    padding: 3px 12px; border-radius: 999px;
-  }
-  .card h3 { font-size: 1.4rem; }
-  .card p { margin: 0; color: var(--muted); }
-  .card-body .spacer { flex: 1; min-height: 6px; }
-
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 52px; padding: 12px 26px; border-radius: 14px;
-    font: inherit; font-weight: 700; text-decoration: none;
-    background: var(--accent); color: #fff; transition: background .2s;
-  }
-  .btn:hover { background: var(--accent-dark); }
-  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  .card .btn { align-self: flex-start; }
-  .card .btn { padding: 12px 16px; white-space: nowrap; }
-
-  /* Audience tags */
-  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
-  .tags li {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-    padding: 9px 18px; font-size: 1rem; font-weight: 600;
-  }
-  .tags li:nth-child(-n+2) { background: #e9f4ef; border-color: #cfe3d9; }
-  .note { margin: 22px 0 0; color: var(--muted); font-size: 1rem; }
-
-  /* Included */
-  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .list li {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-    padding: 16px 20px 16px 58px; position: relative;
-  }
-  .list li::before {
-    content: ""; position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
-    width: 24px; height: 24px; border-radius: 50%; background: var(--warm);
-  }
-  .list li::after {
-    content: ""; position: absolute; left: 28px; top: 50%;
-    width: 6px; height: 11px; border: solid var(--accent-dark); border-width: 0 2.5px 2.5px 0;
-    transform: translate(0, -62%) rotate(45deg);
-  }
-  .list small { display: block; color: var(--muted); font-size: .9rem; }
-
-  /* Contact */
-  .contact p { color: var(--muted); margin: 0 0 24px; max-width: 36ch; }
-  .btn.wa { background: var(--wa); }
-  .btn.wa:hover { background: var(--wa-dark); }
-  .phone { display: block; margin-top: 18px; font-size: 1.15rem; font-weight: 600; color: var(--text); text-decoration: none; }
-
-  footer { padding: 28px 0 40px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
-
-  @media (max-width: 520px) {
-    body { font-size: 18px; }
-    section { padding: 44px 0; }
-    .hero { padding: 52px 0 48px; }
-    .btn { width: 100%; }
-    .card .btn { align-self: stretch; }
-    .tags { gap: 10px; }
-    .tags li { padding: 8px 15px; font-size: .95rem; }
-  }
-
-  .lang { position: absolute; top: 16px; right: 16px; display: flex; gap: 0; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
-  .lang button { font: inherit; font-size: .85rem; font-weight: 700; padding: 6px 14px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
-  .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
-  .hero { position: relative; }
-  .pkgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
-  .pkg { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-  .pkg h3 { font-size: 1.25rem; }
-  .pkg .price { font-weight: 700; color: var(--accent-dark); font-size: 1.3rem; margin: 8px 0 4px; }
-  .pkg .for { color: var(--muted); font-size: .95rem; margin: 0 0 14px; }
-  .pkg ul { margin: 0; padding-left: 20px; font-size: .95rem; }
-  .pkg li { margin: 4px 0; }
+  :root{--main:#9b3a63;--dark:#2b1a22;--text:#5e4b54;--bg:#fbf6f8;--line:#efdde5;--white:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .draft{background:var(--dark);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+  header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:10px}
+  .logo{font-weight:800;font-size:19px}
+  .tools{display:flex;gap:8px;align-items:center}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{border:0;background:none;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer;color:var(--dark)}
+  .lang button.on{background:var(--main);color:#fff}
+  .wa-icon{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--main)}
+  .wa-icon svg{width:22px;height:22px;fill:#fff}
+  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  .hero{background:var(--white)}
+  .eyebrow{color:var(--main);font-weight:800;letter-spacing:.08em;font-size:14px;text-transform:uppercase;margin:0 0 10px}
+  h1{font-size:32px;line-height:1.15;margin:0 0 14px}
+  h2{font-size:28px;margin:0 0 8px}
+  .lead{font-size:18px;color:var(--text);margin:0 0 22px}
+  .btn{display:inline-block;padding:14px 24px;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer;border:2px solid var(--main);background:var(--main);color:#fff}
+  .btn.ghost{background:none;color:var(--dark);border-color:var(--dark)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;background:var(--white)}
+  .photo{width:100%;border-radius:16px;display:block;border:1px solid var(--line)}
+  .check{list-style:none;padding:0;margin:16px 0 0}
+  .check li{position:relative;padding-left:32px;margin-bottom:12px;font-size:17px}
+  .check li:before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .sub{color:var(--text);margin:0 0 20px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .card p{margin:0;color:var(--text)}
+  .award img{width:100%;display:block;border-radius:10px;margin-bottom:14px}
+  .award .t{font-weight:800;font-size:17px;margin:0 0 4px;color:var(--dark)}
+  .award .s{color:var(--main);font-weight:700;margin:0 0 4px}
+  .num{width:36px;height:36px;border-radius:50%;background:var(--main);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .where p{margin:0 0 8px}
+  .phone{font-weight:800;font-size:19px;color:var(--dark)!important;text-decoration:none}
+  .btn.small{font-size:15px;padding:10px 18px;margin-top:6px}
+  label{display:block;font-weight:700;margin:16px 0 6px}
+  input,select{width:100%;padding:12px;border:1px solid #e3c9d4;border-radius:10px;font-size:16px;background:#fdf8fa;color:var(--dark)}
+  form .btn{margin-top:22px;border:0}
+  details{background:var(--white);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+  summary{padding:16px 18px;font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"+";color:var(--main);font-size:22px;line-height:1}
+  details[open] summary:after{content:"−"}
+  details p{margin:0;padding:0 18px 16px;color:var(--text)}
+  .grp{font-size:19px;margin:24px 0 10px;color:var(--main)}
+  .plist{padding:6px 20px}
+  .prow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .prow:last-child{border-bottom:0}
+  .pn{margin:0;font-weight:700;color:var(--dark)}
+  .pd{margin:4px 0 0;color:var(--text);font-size:15px}
+  .pp{font-weight:800;white-space:nowrap;color:var(--dark)}
+  .pp.muted{font-weight:600;color:var(--text);font-size:15px}
+  footer{padding:30px 0 40px;color:var(--text);font-size:15px}
+  @media(min-width:700px){h1{font-size:40px}}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="lang" id="langsw" role="group" aria-label="Язык / Тіл"><button type="button" data-l="ru" aria-pressed="true">РУС</button><button type="button" data-l="kk" aria-pressed="false">ҚАЗ</button></div>
+<header>
   <div class="wrap">
-    <div class="mark" aria-hidden="true">
-      <svg width="26" height="26" viewBox="0 0 64 64"><path d="M27 10h10v17h17v10H37v17H27V37H10V27h17z" fill="#fdf8f2"/></svg>
+    <div class="logo">Пирниязова Б.Н.</div>
+    <div class="tools">
+      <div class="lang">
+        <button id="b-ru" class="on" onclick="setLang('ru')">РУС</button>
+        <button id="b-kz" onclick="setLang('kz')">ҚАЗ</button>
+      </div>
+      <a class="wa-icon" href="https://wa.me/77756687291" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+      </a>
     </div>
-    <h1>Сайты для бизнеса</h1>
-    <p>Делаю понятные сайты для клиник, мастеров и компаний: с каталогом, калькулятором и связью через WhatsApp.</p>
   </div>
 </header>
 
-<main>
-  <section id="works">
-    <div class="wrap">
-      <h2>Мои работы</h2>
-      <p class="lead2">Первый сайт ниже реальный, он сделан для мастера из Астаны. Остальные примеры демонстрационные: названия, цены и контакты вымышлены. Для вашего бизнеса сайт делается с вашими данными.</p>
-      <h3 class="group">Реальные работы</h3>
-      <div class="cards">
-        <article class="card">
-          <div class="preview door" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Реальный проект</span>
-            <h3>Установка дверей, Азамат</h3>
-            <p>Мастер из Астаны, сайт на двух языках, с калькулятором стоимости</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/azamat-doors/" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-      </div>
-      <h3 class="group">Демонстрационные примеры</h3>
-      <h3 class="group">Клиники и врачи</h3>
-      <div class="cards">
-        <article class="card">
-          <div class="preview mint" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Здоровье+</h3>
-            <p>Частная клиника</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/clinic-demo/" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview warm" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Дентіс</h3>
-            <p>Семейная стоматология</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/dentist-demo/" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview neuro" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Невролог Мадина К.</h3>
-            <p>Частный врач, сайт на двух языках</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/nevrolog.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview psy" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Психолог Динара С.</h3>
-            <p>Частный психолог</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/psycholog.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-      </div>
-      <h3 class="group">Красота и уход</h3>
-      <div class="cards">
-        <article class="card">
-          <div class="preview cosm" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Ayla</h3>
-            <p>Кабинет косметологии</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/cosmetology.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview massage" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Баланс</h3>
-            <p>Студия массажа</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/massage.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview barber" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Сталь</h3>
-            <p>Мужской барбершоп</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/barbershop.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview nails" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Пудра</h3>
-            <p>Мастер маникюра и педикюра</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/nails.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-      </div>
-      <h3 class="group">Образование и консультации</h3>
-      <div class="cards">
-        <article class="card">
-          <div class="preview tutor" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Репетитор Ержан А.</h3>
-            <p>Математика, 5–11 классы</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/tutor.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview school" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Ступени</h3>
-            <p>Учебный центр</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/school.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview law" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Основа</h3>
-            <p>Юристы и бухгалтеры</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/law.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-      </div>
-      <h3 class="group">Строительство, производство и сервис</h3>
-      <div class="cards">
-        <article class="card">
-          <div class="preview repair" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>РемСтрой</h3>
-            <p>Ремонт с калькулятором стоимости</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/repair.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview furn" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Кедр</h3>
-            <p>Мебель на заказ с калькулятором</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/furniture.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview auto" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Передача</h3>
-            <p>Автосервис</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/autoservice.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="preview stone" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Каменный двор</h3>
-            <p>Каталог камня с калькулятором</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/stone-demo/" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-      </div>
-      <h3 class="group">События</h3>
-      <div class="cards">
-        <article class="card">
-          <div class="preview wed" aria-hidden="true">
-            <div class="lines"><span class="bar"></span><span class="bar"></span><span class="bar"></span></div>
-          </div>
-          <div class="card-body">
-            <span class="badge">Демонстрационный проект</span>
-            <h3>Мерей</h3>
-            <p>Организация свадеб</p>
-            <div class="spacer"></div>
-            <a class="btn" href="https://sake19734-boop.github.io/portfolio/wedding.html" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
-          </div>
-        </article>
-      </div>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" data-ru="Врач акушер-гинеколог · Шымкент" data-kz="Акушер-гинеколог дәрігер · Шымкент">Врач акушер-гинеколог · Шымкент</p>
+    <h1 data-ru="Пирниязова Бибигул Насурлаевна" data-kz="Пирниязова Бибигул Насурлаевна">Пирниязова Бибигул Насурлаевна</h1>
+    <p class="lead" data-ru="Врач высшей категории, заведующая отделением женской консультации. Приём в медицинском центре «Атамекен»." data-kz="Жоғары санатты дәрігер, әйелдер консультациясы бөлімшесінің меңгерушісі. «Атамекен» медициналық орталығында қабылдайды.">Врач высшей категории, заведующая отделением женской консультации. Приём в медицинском центре «Атамекен».</p>
+    <div class="btns">
+      <a class="btn" href="#zapis" data-ru="Записаться на приём" data-kz="Қабылдауға жазылу">Записаться на приём</a>
+      <a class="btn ghost" href="#gde" data-ru="Адрес" data-kz="Мекенжай">Адрес</a>
     </div>
-  </section>
-
-  <section id="audience">
-    <div class="wrap">
-      <h2>Для кого я делаю сайты</h2>
-      <ul class="tags">
-        <li>Частные клиники и врачи</li>
-        <li>Стоматологии</li>
-        <li>Косметологи</li>
-        <li>Парикмахерские и барбершопы</li>
-        <li>Мастера маникюра и бровей</li>
-        <li>Массажисты</li>
-        <li>Психологи и коучи</li>
-        <li>Репетиторы</li>
-        <li>Магазины и компании с каталогом</li>
-        <li>Автосервисы и автомойки</li>
-        <li>Юристы и бухгалтеры</li>
-        <li>Строительные и ремонтные бригады</li>
-        <li>Мебельные цеха и ателье</li>
-        <li>Учебные центры и кружки</li>
-        <li>Свадебные услуги</li>
-      </ul>
-      <p class="note">Примеры для других ниш сделаю под ваш бизнес по запросу</p>
+    <div class="chips">
+      <span class="chip" data-ru="Стаж 30 лет" data-kz="30 жыл тәжірибе">Стаж 30 лет</span>
+      <span class="chip" data-ru="Высшая категория" data-kz="Жоғары санат">Высшая категория</span>
+      <span class="chip" data-ru="Пн, Вт, Чт 14:00–16:30" data-kz="Дс, Сс, Бс 14:00–16:30">Пн, Вт, Чт 14:00–16:30</span>
+      <span class="chip" data-ru="Первичная консультация 12 000 ₸" data-kz="Алғашқы кеңес 12 000 ₸">Первичная консультация 12 000 ₸</span>
+      <span class="chip" data-ru="🏅 Награда Минздрава РК" data-kz="🏅 ДСМ марапаты">🏅 Награда Минздрава РК</span>
     </div>
-  </section>
+    <img class="photo" src="doctor.jpg" alt="Пирниязова Бибигул Насурлаевна, врач акушер-гинеколог">
+  </div>
+</section>
 
-  <section id="included">
-    <div class="wrap">
-      <h2>Что входит в работу</h2>
-      <ul class="list">
-        <li>Структура страницы</li>
-        <li>Адаптивная вёрстка под телефон</li>
-        <li>Язык сайта<small>Русский или қазақ тілінде — по цене пакета, два языка +10 000 ₸</small></li>
-        <li>Форма записи</li>
-        <li>Политика конфиденциальности<small>Образец, для проверки юристом</small></li>
-        <li>Публикация в интернете</li>
-      </ul>
-    </div>
-  </section>
+<section>
+  <div class="wrap">
+    <h2 data-ru="О враче" data-kz="Дәрігер туралы">О враче</h2>
+    <ul class="check">
+      <li data-ru="Врач акушер-гинеколог высшей категории" data-kz="Жоғары санатты акушер-гинеколог дәрігер">Врач акушер-гинеколог высшей категории</li>
+      <li data-ru="Заведующая отделением женской консультации" data-kz="Әйелдер консультациясы бөлімшесінің меңгерушісі">Заведующая отделением женской консультации</li>
+      <li data-ru="Стаж 30 лет" data-kz="30 жыл еңбек өтілі">Стаж 30 лет</li>
+      <li data-ru="Высшее медицинское образование" data-kz="Жоғары медициналық білім">Высшее медицинское образование</li>
+      <li data-ru="Награждена нагрудным знаком «За вклад в дело здравоохранения» (2025)" data-kz="«Денсаулық сақтау ісіне қосқан үлесі үшін» төсбелгісімен марапатталған (2025)">Награждена нагрудным знаком «За вклад в дело здравоохранения» (2025)</li>
+    </ul>
+  </div>
+</section>
 
-  <section id="packages">
-    <div class="wrap">
-      <h2>Пакеты</h2>
-      <p class="lead2">Цена зависит от задачи. Точную сумму называю до начала работы, оплата после приёмки сайта.</p>
-      <div class="pkgs"><article class="pkg"><h3>Визитка</h3><p class="price">от 45 000 ₸</p><p class="for">Чтобы вас было легко найти</p><ul><li>Одна страница</li><li>Услуги и цены</li><li>Адрес и карта</li><li>Кнопка WhatsApp</li></ul></article><article class="pkg"><h3>С записью или каталогом</h3><p class="price">от 65 000 ₸</p><p class="for">Чтобы клиент выбирал и обращался сам</p><ul><li>Всё из визитки</li><li>Форма записи или каталог</li><li>Калькулятор стоимости, если нужен</li><li>Заявка приходит в WhatsApp</li></ul></article><article class="pkg"><h3>Под ключ</h3><p class="price">от 95 000 ₸</p><p class="for">Чтобы вы ничем не занимались</p><ul><li>Всё из предыдущего пакета</li><li>Несколько страниц</li><li>Помощь с текстами</li><li>Оформление адреса сайта и подключение к Instagram и 2ГИС</li></ul></article></div>
+<section>
+  <div class="wrap">
+    <h2 data-ru="Награды" data-kz="Марапаттар">Награды</h2>
+    <div class="card award">
+      <img src="award.jpg" alt="Удостоверение № 390 к нагрудному знаку «Денсаулық сақтау ісіне қосқан үлесі үшін»" loading="lazy">
+      <p class="t">Нагрудный знак «Денсаулық сақтау ісіне қосқан үлесі үшін»</p>
+      <p class="s" data-ru="«За вклад в дело здравоохранения»" data-kz="«Денсаулық сақтау ісіне қосқан үлесі үшін»">«За вклад в дело здравоохранения»</p>
+      <p data-ru="Министерство здравоохранения Республики Казахстан, 2025 г." data-kz="Қазақстан Республикасы Денсаулық сақтау министрлігі, 2025 ж.">Министерство здравоохранения Республики Казахстан, 2025 г.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="faq" class="faq">
-    <div class="wrap">
-      <h2>Частые вопросы</h2>
-      <details><summary>Сколько стоит сайт?</summary><p>Простая визитка от 45 000 ₸, сайт с записью или каталогом от 65 000 ₸, сайт «под ключ» от 95 000 ₸. Точную цену называю после обсуждения задачи и всегда до начала работы. Адрес сайта (домен) оплачивается отдельно и оформляется на вас.</p></details>
-      <details><summary>Зачем мне сайт, если у меня есть Instagram?</summary><p>Instagram — это витрина, но не вся. Сайт открывается без регистрации и может находиться через поиск, в нём в одном месте собраны цены, адреса и запись, а принадлежит он вам: его не изменят правила соцсети. Лучше всего они работают вместе: в профиле Instagram стоит ссылка на сайт.</p></details>
-      <details><summary>А если мне не понравится?</summary><p>Сначала мы согласуем структуру страницы, и вы видите, что на ней будет. Потом вы получаете ссылку на рабочую версию, две правки входят в цену. Оплата только после того, как вы приняли готовый сайт, без предоплаты.</p></details>
-      <details><summary>На каком языке будет сайт?</summary><p>На том, который нужен вашим клиентам: на русском, на казахском или сразу на двух языках с переключателем. Тексты на казахском я готовлю сам, перед публикацией вы их проверяете. Сайт только на одном языке (русском или казахском) стоит по обычной цене, второй язык добавляет 10 000 ₸ к выбранному пакету.</p></details>
-      <details><summary>Сколько времени занимает работа?</summary><p>Обычно от 3 до 10 дней в зависимости от объёма и от того, как быстро вы пришлёте материалы: тексты, цены, фото, контакты.</p></details>
-      <details><summary>Кому принадлежит сайт?</summary><p>Вам. Домен оформляется на вас, а после оплаты я передаю доступы и исходные файлы.</p></details>
-      <details><summary>Нужно ли запускать рекламу?</summary><p>Не обязательно. Сайт не приводит клиентов сам по себе, но даёт место, куда можно вести людей: ссылка в Instagram и 2ГИС, на визитках, в WhatsApp. Определённого числа клиентов я не обещаю.</p></details>
+<section>
+  <div class="wrap">
+    <h2 data-ru="Повышение квалификации" data-kz="Біліктілікті арттыру">Повышение квалификации</h2>
+    <div class="card award">
+      <img src="cert-rudn.jpg" alt="Сертификат РУДН: Эстетическая коррекция аногенитальной области" loading="lazy">
+      <p class="t" data-ru="Эстетическая коррекция аногенитальной области" data-kz="Аногениталды аймақты эстетикалық түзету">Эстетическая коррекция аногенитальной области</p>
+      <p data-ru="Российский университет дружбы народов (РУДН), Медицинский институт, Москва, 2018 г., 18 часов" data-kz="Ресей халықтар достығы университеті (РУДН), Медициналық институт, Мәскеу, 2018 ж., 18 сағат">Российский университет дружбы народов (РУДН), Медицинский институт, Москва, 2018 г., 18 часов</p>
     </div>
-  </section>
+    <div class="card award">
+      <img src="cert-plasmolifting.jpg" alt="Сертификат специалиста: Plasmolifting в гинекологии" loading="lazy">
+      <p class="t" data-ru="Мастер-класс «Plasmolifting™ в гинекологии»" data-kz="«Гинекологиядағы Plasmolifting™» шеберлік сыныбы">Мастер-класс «Plasmolifting™ в гинекологии»</p>
+      <p data-ru="Сертификат специалиста № 000686, 2017 г." data-kz="Маман сертификаты № 000686, 2017 ж.">Сертификат специалиста № 000686, 2017 г.</p>
+    </div>
+  </div>
+</section>
 
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Связаться</h2>
-      <p>Напишите, чтобы обсудить сайт для вашего бизнеса.</p>
-      <a class="btn wa" href="https://wa.me/77711128234" target="_blank" rel="noopener noreferrer">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-        Написать в WhatsApp
-      </a>
-      <a class="phone" href="tel:+77711128234">+7 (771) 112-82-34</a>
+<section id="ceny">
+  <div class="wrap">
+    <h2 data-ru="Услуги и цены" data-kz="Қызметтер мен бағалар">Услуги и цены</h2>
+    <p class="sub" data-ru="Цены в тенге. Точную стоимость и подготовку к процедуре уточняйте при записи." data-kz="Бағалар теңгемен. Нақты бағасы мен процедураға дайындықты жазылу кезінде нақтылаңыз.">Цены в тенге. Точную стоимость и подготовку к процедуре уточняйте при записи.</p>
+    <h3 class="grp" data-ru="Консультации" data-kz="Кеңестер">Консультации</h3>
+    <div class="card plist">
+      <div class="prow"><div><p class="pn" data-ru="Первичная консультация гинеколога" data-kz="Гинекологтың алғашқы кеңесі">Первичная консультация гинеколога</p><p class="pd" data-ru="Осмотр, консультация, рекомендации по обследованию и лечению." data-kz="Тексеру, кеңес беру, тексерілу және емдеу бойынша ұсыныстар.">Осмотр, консультация, рекомендации по обследованию и лечению.</p></div><span class="pp">12 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Повторная консультация гинеколога" data-kz="Гинекологтың қайталама кеңесі">Повторная консультация гинеколога</p><p class="pd" data-ru="Оценка результатов обследования и динамики лечения." data-kz="Тексеру нәтижелері мен ем барысын бағалау.">Оценка результатов обследования и динамики лечения.</p></div><span class="pp">8 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Консультация + УЗИ матки и придатков" data-kz="Кеңес + жатыр мен қосалқыларының УДЗ">Консультация + УЗИ матки и придатков</p><p class="pd" data-ru="Приём врача и ультразвуковое исследование за один визит." data-kz="Бір келгенде дәрігер қабылдауы және ультрадыбыстық зерттеу.">Приём врача и ультразвуковое исследование за один визит.</p></div><span class="pp">20 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Наблюдение при беременности" data-kz="Жүктілік кезіндегі бақылау">Наблюдение при беременности</p><p class="pd" data-ru="Ведение беременности, обследования, рекомендации." data-kz="Жүктілікті жүргізу, тексерулер, ұсыныстар.">Ведение беременности, обследования, рекомендации.</p></div><span class="pp muted" data-ru="при визите" data-kz="келгенде">при визите</span></div>
     </div>
-  </section>
-</main>
+    <h3 class="grp" data-ru="Диагностика" data-kz="Диагностика">Диагностика</h3>
+    <div class="card plist">
+      <div class="prow"><div><p class="pn" data-ru="Видеокольпоскопия шейки матки" data-kz="Жатыр мойнының видеокольпоскопиясы">Видеокольпоскопия шейки матки</p></div><span class="pp">10 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Взятие мазка из цервикального канала" data-kz="Цервикалды каналдан жағынды алу">Взятие мазка из цервикального канала</p></div><span class="pp">1 500 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Биопсия шейки матки" data-kz="Жатыр мойнының биопсиясы">Биопсия шейки матки</p></div><span class="pp">25 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Пайпель-биопсия эндометрия" data-kz="Эндометрийдің пайпель-биопсиясы">Пайпель-биопсия эндометрия</p></div><span class="pp">25 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Гистеросальпингография" data-kz="Гистеросальпингография">Гистеросальпингография</p></div><span class="pp">30 000 ₸</span></div>
+    </div>
+    <h3 class="grp" data-ru="Контрацепция" data-kz="Контрацепция">Контрацепция</h3>
+    <div class="card plist">
+      <div class="prow"><div><p class="pn" data-ru="Введение ВМС (спирали)" data-kz="Жатырішілік спиральді (ЖІС) енгізу">Введение ВМС (спирали)</p></div><span class="pp">10 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Удаление ВМС — простое" data-kz="ЖІС алу — қарапайым">Удаление ВМС — простое</p></div><span class="pp">5 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Удаление ВМС — сложное" data-kz="ЖІС алу — күрделі">Удаление ВМС — сложное</p></div><span class="pp">10 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Подкожное введение контрацептивного импланта" data-kz="Контрацептивтік имплантты тері астына енгізу">Подкожное введение контрацептивного импланта</p></div><span class="pp">10 000 ₸</span></div>
+    </div>
+    <h3 class="grp" data-ru="Лечение шейки матки" data-kz="Жатыр мойнын емдеу">Лечение шейки матки</h3>
+    <div class="card plist">
+      <div class="prow"><div><p class="pn" data-ru="Диатермокоагуляция эрозии шейки матки" data-kz="Жатыр мойны эрозиясының диатермокоагуляциясы">Диатермокоагуляция эрозии шейки матки</p></div><span class="pp">25 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Конизация шейки матки" data-kz="Жатыр мойнының конизациясы">Конизация шейки матки</p></div><span class="pp">35 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Эксцизия шейки матки" data-kz="Жатыр мойнының эксцизиясы">Эксцизия шейки матки</p></div><span class="pp">35 000 ₸</span></div>
+    </div>
+    <h3 class="grp" data-ru="Эстетическая гинекология" data-kz="Эстетикалық гинекология">Эстетическая гинекология</h3>
+    <div class="card plist">
+      <div class="prow"><div><p class="pn" data-ru="Плазмолифтинг в гинекологии — 1 пробирка" data-kz="Гинекологиядағы плазмолифтинг — 1 пробирка">Плазмолифтинг в гинекологии — 1 пробирка</p></div><span class="pp">18 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Плазмолифтинг в гинекологии — 2 пробирки" data-kz="Гинекологиядағы плазмолифтинг — 2 пробирка">Плазмолифтинг в гинекологии — 2 пробирки</p></div><span class="pp">35 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Плазмолифтинг — курс (3 процедуры)" data-kz="Плазмолифтинг курсы (3 процедура)">Плазмолифтинг — курс (3 процедуры)</p></div><span class="pp">45 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Осветление интимной зоны — курс" data-kz="Интим аймақты ағарту — курс">Осветление интимной зоны — курс</p></div><span class="pp">45 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Удаление папиллом интимной зоны — до 5 элементов" data-kz="Интим аймақтағы папилломаларды алу — 5 элементке дейін">Удаление папиллом интимной зоны — до 5 элементов</p></div><span class="pp">10 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Удаление папиллом интимной зоны — более 5 элементов" data-kz="Интим аймақтағы папилломаларды алу — 5 элементтен көп">Удаление папиллом интимной зоны — более 5 элементов</p></div><span class="pp">20 000 ₸</span></div>
+      <div class="prow"><div><p class="pn" data-ru="Лабиопластика" data-kz="Лабиопластика">Лабиопластика</p></div><span class="pp">100 000 ₸</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-ru="Как записаться" data-kz="Қалай жазылуға болады">Как записаться</h2>
+    <div class="card"><div class="num">1</div><h3 data-ru="Напишите в WhatsApp" data-kz="WhatsApp-қа жазыңыз">Напишите в WhatsApp</h3><p data-ru="Скажите, с каким вопросом хотите прийти." data-kz="Қандай сұрақпен келгіңіз келетінін айтыңыз.">Скажите, с каким вопросом хотите прийти.</p></div>
+    <div class="card"><div class="num">2</div><h3 data-ru="Согласуйте время" data-kz="Уақытты келісіңіз">Согласуйте время</h3><p data-ru="Администратор подтвердит день и час приёма." data-kz="Әкімші қабылдау күні мен уақытын растайды.">Администратор подтвердит день и час приёма.</p></div>
+    <div class="card"><div class="num">3</div><h3 data-ru="Приходите на приём" data-kz="Қабылдауға келіңіз">Приходите на приём</h3><p data-ru="Адрес: Кулагер 194 (Акбота 151)." data-kz="Мекенжай: Кулагер 194 (Акбота 151).">Адрес: Кулагер 194 (Акбота 151).</p></div>
+  </div>
+</section>
+
+<section id="gde">
+  <div class="wrap">
+    <h2 data-ru="Где принимает" data-kz="Қай жерде қабылдайды">Где принимает</h2>
+    <div class="card where">
+      <h3 data-ru="Медицинский центр «Атамекен»" data-kz="«Атамекен» медициналық орталығы">Медицинский центр «Атамекен»</h3>
+      <p data-ru="Кулагер 194 (Акбота 151), Шымкент" data-kz="Кулагер 194 (Акбота 151), Шымкент">Кулагер 194 (Акбота 151), Шымкент</p>
+      <p data-ru="График приёма: понедельник, вторник, четверг, 14:00–16:30" data-kz="Қабылдау кестесі: дүйсенбі, сейсенбі, бейсенбі, 14:00–16:30">График приёма: понедельник, вторник, четверг, 14:00–16:30</p>
+      <p data-ru="Платные услуги (звонок):" data-kz="Ақылы қызметтер (қоңырау):">Платные услуги (звонок):</p>
+      <p><a class="phone" href="tel:+77010990111">+7 (701) 099-01-11</a></p>
+      <p data-ru="Запись в WhatsApp:" data-kz="WhatsApp арқылы жазылу:">Запись в WhatsApp:</p>
+      <p><a class="phone" href="https://wa.me/77756687291" target="_blank" rel="noopener">+7 (775) 668-72-91</a></p>
+      <a class="btn small" href="https://wa.me/77756687291" target="_blank" rel="noopener" data-ru="Написать в WhatsApp" data-kz="WhatsApp-қа жазу">Написать в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="zapis">
+  <div class="wrap">
+    <h2 data-ru="Запись на приём" data-kz="Қабылдауға жазылу">Запись на приём</h2>
+    <p class="sub" data-ru="Заполните форму, и откроется WhatsApp с готовым сообщением. Администратор подтвердит время." data-kz="Форманы толтырыңыз, дайын хабарламасы бар WhatsApp ашылады. Әкімші уақытты растайды.">Заполните форму, и откроется WhatsApp с готовым сообщением. Администратор подтвердит время.</p>
+    <form class="card" onsubmit="return sendWA(event)">
+      <label for="f-name" data-ru="Ваше имя" data-kz="Атыңыз">Ваше имя</label>
+      <input id="f-name" required>
+      <label for="f-topic" data-ru="Тема обращения" data-kz="Жүгіну тақырыбы">Тема обращения</label>
+      <select id="f-topic">
+        <option data-ru="Первичная консультация" data-kz="Алғашқы кеңес">Первичная консультация</option>
+        <option data-ru="Повторная консультация" data-kz="Қайталама кеңес">Повторная консультация</option>
+        <option data-ru="Консультация + УЗИ" data-kz="Кеңес + УДЗ">Консультация + УЗИ</option>
+        <option data-ru="Наблюдение при беременности" data-kz="Жүктілік кезіндегі бақылау">Наблюдение при беременности</option>
+        <option data-ru="Процедура (напишу какая)" data-kz="Процедура (қайсысын жазамын)">Процедура (напишу какая)</option>
+      </select>
+      <label for="f-time" data-ru="Удобные день и время" data-kz="Ыңғайлы күн мен уақыт">Удобные день и время</label>
+      <input id="f-time" placeholder="Пн, Вт или Чт, 14:00–16:30">
+      <button class="btn" type="submit" data-ru="Отправить в WhatsApp" data-kz="WhatsApp-қа жіберу">Отправить в WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-ru="Частые вопросы" data-kz="Жиі қойылатын сұрақтар">Частые вопросы</h2>
+    <details><summary data-ru="Как записаться на приём?" data-kz="Қабылдауға қалай жазылуға болады?">Как записаться на приём?</summary><p data-ru="Напишите в WhatsApp или заполните форму на сайте — администратор подтвердит удобный день и время." data-kz="WhatsApp-қа жазыңыз немесе сайттағы форманы толтырыңыз — әкімші ыңғайлы күн мен уақытты растайды.">Напишите в WhatsApp или заполните форму на сайте — администратор подтвердит удобный день и время.</p></details>
+    <details><summary data-ru="Где проходит приём?" data-kz="Қабылдау қай жерде өтеді?">Где проходит приём?</summary><p data-ru="В медицинском центре «Атамекен»: Кулагер 194 (Акбота 151), Шымкент." data-kz="«Атамекен» медициналық орталығында: Кулагер 194 (Акбота 151), Шымкент.">В медицинском центре «Атамекен»: Кулагер 194 (Акбота 151), Шымкент.</p></details>
+    <details><summary data-ru="Сколько стоит приём?" data-kz="Қабылдау қанша тұрады?">Сколько стоит приём?</summary><p data-ru="Первичная консультация гинеколога — 12 000 ₸, повторная — 8 000 ₸. Цены на процедуры — в разделе «Услуги и цены»." data-kz="Гинекологтың алғашқы кеңесі — 12 000 ₸, қайталама кеңесі — 8 000 ₸. Процедуралардың бағасы — «Қызметтер мен бағалар» бөлімінде.">Первичная консультация гинеколога — 12 000 ₸, повторная — 8 000 ₸. Цены на процедуры — в разделе «Услуги и цены».</p></details>
+    <details><summary data-ru="Что взять с собой?" data-kz="Өзіңізбен не алу керек?">Что взять с собой?</summary><p data-ru="Удостоверение личности, результаты анализов и обследований, если они есть. При беременности — обменную карту." data-kz="Жеке куәлік, бар болса — талдаулар мен тексерулердің нәтижелері. Жүктілік кезінде — алмасу картасы.">Удостоверение личности, результаты анализов и обследований, если они есть. При беременности — обменную карту.</p></details>
+  </div>
+</section>
 
 <footer>
-  <div class="wrap">Сайты для бизнеса</div>
+  <div class="wrap">
+    <p data-ru="Медицинский центр «Атамекен», Кулагер 194 (Акбота 151), Шымкент. Государственная лицензия на занятие медицинской деятельностью № 0000458DX от 11.12.2020 г. Имеются противопоказания. Необходима консультация специалиста." data-kz="«Атамекен» медициналық орталығы, Кулагер 194 (Акбота 151), Шымкент. Медициналық қызметпен айналысуға арналған мемлекеттік лицензия № 0000458DX, 11.12.2020 ж. Қарсы көрсетілімдер бар. Маманның кеңесі қажет.">Медицинский центр «Атамекен», Кулагер 194 (Акбота 151), Шымкент. Государственная лицензия на занятие медицинской деятельностью № 0000458DX от 11.12.2020 г. Имеются противопоказания. Необходима консультация специалиста.</p>
+  </div>
 </footer>
 
 <script>
-(function(){
-  var T={"Сайты для бизнеса": "Бизнеске арналған сайттар", "Делаю понятные сайты для клиник, мастеров и компаний: с каталогом, калькулятором и связью через WhatsApp.": "Клиникаларға, шеберлерге және компанияларға түсінікті сайттар жасаймын: каталогпен, калькулятормен және WhatsApp арқылы байланыспен.", "Мои работы": "Менің жұмыстарым", "Первый сайт ниже реальный, он сделан для мастера из Астаны. Остальные примеры демонстрационные: названия, цены и контакты вымышлены. Для вашего бизнеса сайт делается с вашими данными.": "Төмендегі алғашқы сайт нақты, ол Астанадағы шеберге жасалған. Қалған мысалдар демонстрациялық: атаулары, бағалары мен байланыстары ойдан шығарылған. Сіздің бизнесіңізге сайт өз деректеріңізбен жасалады.", "Реальные работы": "Нақты жұмыстар", "Демонстрационные примеры": "Демонстрациялық мысалдар", "Реальный проект": "Нақты жоба", "Установка дверей, Азамат": "Есік орнату, Азамат", "Мастер из Астаны, сайт на двух языках, с калькулятором стоимости": "Астаналық шебер, екі тілдегі сайт, құнын есептейтін калькулятормен", "Клиники и врачи": "Клиникалар мен дәрігерлер", "Красота и уход": "Сұлулық және күтім", "Образование и консультации": "Білім беру және кеңес", "Строительство, производство и сервис": "Құрылыс, өндіріс және сервис", "События": "Іс-шаралар", "Демонстрационный проект": "Демонстрациялық жоба", "Открыть сайт": "Сайтты ашу", "Частная клиника": "Жеке клиника", "Семейная стоматология": "Отбасылық стоматология", "Невролог Мадина К.": "Невролог Мәдина К.", "Частный врач, сайт на двух языках": "Жеке дәрігер-маман", "Психолог Динара С.": "Психолог Динара С.", "Частный психолог": "Жеке психолог", "Кабинет косметологии": "Косметология кабинеті", "Баланс": "Баланс", "Студия массажа": "Массаж студиясы", "Сталь": "Сталь", "Мужской барбершоп": "Ерлер барбершопы", "Мастер маникюра и педикюра": "Маникюр және педикюр шебері", "Репетитор Ержан А.": "Репетитор Ержан А.", "Математика, 5–11 классы": "Математика, 5–11 сыныптар", "Учебный центр": "Оқу орталығы", "Юристы и бухгалтеры": "Заңгерлер мен бухгалтерлер", "Ремонт с калькулятором стоимости": "Құнын есептейтін калькуляторлы жөндеу", "Мебель на заказ с калькулятором": "Калькуляторлы тапсырыспен жасалатын жиһаз", "Автосервис": "Автосервис", "Каменный двор": "Тас аула", "Каталог камня с калькулятором": "Калькуляторлы тас каталогы", "Организация свадеб": "Той ұйымдастыру", "Для кого я делаю сайты": "Сайтты кімдерге жасаймын", "Частные клиники и врачи": "Жеке клиникалар мен дәрігерлер", "Стоматологии": "Стоматологиялар", "Косметологи": "Косметологтар", "Парикмахерские и барбершопы": "Шаштараздар мен барбершоптар", "Мастера маникюра и бровей": "Маникюр және қас шеберлері", "Массажисты": "Массажистер", "Психологи и коучи": "Психологтар мен коучтар", "Репетиторы": "Репетиторлар", "Магазины и компании с каталогом": "Каталогы бар дүкендер мен компаниялар", "Автосервисы и автомойки": "Автосервистер мен автожуу орындары", "Строительные и ремонтные бригады": "Құрылыс және жөндеу бригадалары", "Мебельные цеха и ателье": "Жиһаз цехтары мен ательелер", "Учебные центры и кружки": "Оқу орталықтары мен үйірмелер", "Свадебные услуги": "Той қызметтері", "Примеры для других ниш сделаю под ваш бизнес по запросу": "Басқа салаларға арналған мысалдарды сұрауыңыз бойынша сіздің бизнесіңізге жасаймын", "Что входит в работу": "Жұмысқа не кіреді", "Структура страницы": "Бет құрылымы", "Адаптивная вёрстка под телефон": "Телефонға бейімделген верстка", "Язык сайта": "Сайт тілі", "Русский или қазақ тілінде — по цене пакета, два языка +10 000 ₸": "Орысша немесе қазақша — пакет бағасымен, екі тіл +10 000 ₸", "Форма записи": "Жазылу формасы", "Политика конфиденциальности": "Құпиялылық саясаты", "Образец, для проверки юристом": "Үлгі, заңгерге тексертуге арналған", "Публикация в интернете": "Интернетте жариялау", "Частые вопросы": "Жиі қойылатын сұрақтар", "Сколько стоит сайт?": "Сайт қанша тұрады?", "Простая визитка от 45 000 ₸, сайт с записью или каталогом от 65 000 ₸, сайт «под ключ» от 95 000 ₸. Точную цену называю после обсуждения задачи и всегда до начала работы. Адрес сайта (домен) оплачивается отдельно и оформляется на вас.": "Қарапайым визитка 45 000 ₸-ден, жазылуы немесе каталогы бар сайт 65 000 ₸-ден, «кілтін тапсыру» сайты 95 000 ₸-ден. Нақты бағаны міндетті талқылағаннан кейін, жұмыс басталғанға дейін айтамын. Сайт мекенжайы (домен) бөлек төленеді және сізге тіркеледі.", "Зачем мне сайт, если у меня есть Instagram?": "Instagram бар болса, маған сайт не үшін керек?", "Instagram — это витрина, но не вся. Сайт открывается без регистрации и может находиться через поиск, в нём в одном месте собраны цены, адреса и запись, а принадлежит он вам: его не изменят правила соцсети. Лучше всего они работают вместе: в профиле Instagram стоит ссылка на сайт.": "Instagram — бұл витрина, бірақ толық емес. Сайт тіркелусіз ашылады және іздеу арқылы табылуы мүмкін, онда бағалар, мекенжайлар және жазылу бір жерде жиналған, әрі ол сізге тиесілі: әлеуметтік желі ережелері оны өзгертпейді. Екеуі бірге жақсы жұмыс істейді: Instagram профилінде сайтқа сілтеме тұрады.", "А если мне не понравится?": "Ұнамай қалса ше?", "Сначала мы согласуем структуру страницы, и вы видите, что на ней будет. Потом вы получаете ссылку на рабочую версию, две правки входят в цену. Оплата только после того, как вы приняли готовый сайт, без предоплаты.": "Алдымен бет құрылымын келісеміз, сіз онда не болатынын көресіз. Сосын жұмыс нұсқасына сілтеме аласыз, екі түзету баға ішіне кіреді. Төлем дайын сайтты қабылдағаннан кейін ғана, алдын ала төлемсіз.", "На каком языке будет сайт?": "Сайт қай тілде болады?", "На том, который нужен вашим клиентам: на русском, на казахском или сразу на двух языках с переключателем. Тексты на казахском я готовлю сам, перед публикацией вы их проверяете. Сайт только на одном языке (русском или казахском) стоит по обычной цене, второй язык добавляет 10 000 ₸ к выбранному пакету.": "Клиенттеріңізге керек тілде: орысша, қазақша немесе ауыстырып-қосқышы бар екі тілде бірден. Қазақша мәтіндерді өзім дайындаймын, жарияламас бұрын сіз тексересіз. Бір тілде (орысша немесе қазақша) сайт әдеттегі бағамен, екінші тіл таңдалған пакетке 10 000 ₸ қосады.", "Сколько времени занимает работа?": "Жұмыс қанша уақытқа созылады?", "Обычно от 3 до 10 дней в зависимости от объёма и от того, как быстро вы пришлёте материалы: тексты, цены, фото, контакты.": "Көлеміне және материалдарды (мәтін, баға, фото, байланыс) қаншалықты тез жіберуіңізге байланысты, әдетте 3-тен 10 күнге дейін.", "Кому принадлежит сайт?": "Сайт кімге тиесілі?", "Вам. Домен оформляется на вас, а после оплаты я передаю доступы и исходные файлы.": "Сізге. Домен сізге тіркеледі, ал төлемнен кейін мен қолжетімділіктер мен бастапқы файлдарды беремін.", "Нужно ли запускать рекламу?": "Жарнама іске қосу керек пе?", "Не обязательно. Сайт не приводит клиентов сам по себе, но даёт место, куда можно вести людей: ссылка в Instagram и 2ГИС, на визитках, в WhatsApp. Определённого числа клиентов я не обещаю.": "Міндетті емес. Сайттың өзі клиент әкелмейді, бірақ адамдарды жіберетін орын береді: Instagram мен 2ГИС-тегі сілтеме, визиткалар, WhatsApp. Клиенттердің белгілі бір санына кепілдік бермеймін.", "Связаться": "Байланысу", "Напишите, чтобы обсудить сайт для вашего бизнеса.": "Бизнесіңізге арналған сайтты талқылау үшін жазыңыз.", "Написать в WhatsApp": "WhatsApp-қа жазу", "Пакеты": "Пакеттер", "Цена зависит от задачи. Точную сумму называю до начала работы, оплата после приёмки сайта.": "Баға тапсырмаға байланысты. Нақты соманы жұмыс басталғанға дейін айтамын, төлем сайтты қабылдағаннан кейін.", "Визитка": "Визитка", "от 45 000 ₸": "45 000 ₸-ден", "от 65 000 ₸": "65 000 ₸-ден", "от 95 000 ₸": "95 000 ₸-ден", "Чтобы вас было легко найти": "Сізді оңай табу үшін", "Одна страница": "Бір бет", "Услуги и цены": "Қызметтер мен бағалар", "Адрес и карта": "Мекенжай және карта", "Кнопка WhatsApp": "WhatsApp батырмасы", "С записью или каталогом": "Жазылумен немесе каталогпен", "Чтобы клиент выбирал и обращался сам": "Клиент өзі таңдап, өзі хабарласуы үшін", "Всё из визитки": "Визиткадағының бәрі", "Форма записи или каталог": "Жазылу формасы немесе каталог", "Калькулятор стоимости, если нужен": "Құн калькуляторы, қажет болса", "Заявка приходит в WhatsApp": "Өтінім WhatsApp-қа келеді", "Под ключ": "Кілтін тапсыру", "Чтобы вы ничем не занимались": "Сіз ештеңемен айналыспауыңыз үшін", "Всё из предыдущего пакета": "Алдыңғы пакеттегінің бәрі", "Несколько страниц": "Бірнеше бет", "Помощь с текстами": "Мәтіндермен көмек", "Оформление адреса сайта и подключение к Instagram и 2ГИС": "Сайт мекенжайын рәсімдеу және Instagram мен 2ГИС-ке байланыстыру"};
-  var nodes=[];
-  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  while(w.nextNode()){var n=w.currentNode,t=n.nodeValue.trim();
-    if(t&&Object.prototype.hasOwnProperty.call(T,t)&&!n.parentNode.closest('#langsw')){nodes.push({n:n,ru:n.nodeValue,kk:n.nodeValue.replace(t,T[t])});}}
-  var title=document.title,titleKk=T[title]||title;
-  function set(l){
-    nodes.forEach(function(o){o.n.nodeValue=o[l==='kk'?'kk':'ru'];});
-    document.documentElement.lang=l==='kk'?'kk':'ru';
-    document.title=l==='kk'?titleKk:title;
-    document.querySelectorAll('#langsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l?'true':'false');});
-    try{localStorage.setItem('lang',l);}catch(e){}
+  var lang = 'ru';
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = (l === 'kz') ? 'kk' : 'ru';
+    document.querySelectorAll('[data-ru]').forEach(function(el){
+      el.textContent = el.getAttribute('data-' + l) || el.getAttribute('data-ru');
+    });
+    document.getElementById('b-ru').classList.toggle('on', l === 'ru');
+    document.getElementById('b-kz').classList.toggle('on', l === 'kz');
+    document.getElementById('f-time').placeholder = (l === 'kz') ? 'Дс, Сс немесе Бс, 14:00–16:30' : 'Пн, Вт или Чт, 14:00–16:30';
   }
-  document.querySelectorAll('#langsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l);});});
-  var l='ru';
-  try{var q=new URLSearchParams(location.search).get('lang');l=q||localStorage.getItem('lang')||(/^kk/i.test(navigator.language)?'kk':'ru');}catch(e){}
-  if(l==='kk')set('kk');
-})();
+  function sendWA(e){
+    e.preventDefault();
+    var name = document.getElementById('f-name').value.trim();
+    var topic = document.getElementById('f-topic').selectedOptions[0].textContent;
+    var time = document.getElementById('f-time').value.trim();
+    var msg = (lang === 'kz')
+      ? 'Сәлеметсіз бе! Қабылдауға жазылғым келеді.\nАты: ' + name + '\nТақырып: ' + topic + (time ? '\nЫңғайлы уақыт: ' + time : '')
+      : 'Здравствуйте! Хочу записаться на приём.\nИмя: ' + name + '\nТема: ' + topic + (time ? '\nУдобное время: ' + time : '');
+    window.open('https://wa.me/77756687291?text=' + encodeURIComponent(msg), '_blank');
+    return false;
+  }
+  setLang('ru');
 </script>
 </body>
 </html>
